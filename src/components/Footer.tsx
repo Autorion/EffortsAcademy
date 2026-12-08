@@ -1,3 +1,4 @@
+import AcademyBrand from "./brand/AcademyBrand";
 import { Link } from "react-router-dom";
 import { SocialIcons } from "./Header";
 
@@ -18,10 +19,7 @@ const Footer = () => (
         {/* Brand */}
         <div>
           <div className="flex items-center gap-2 mb-4">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary font-heading text-lg font-bold text-primary-foreground">
-              EA
-            </div>
-            <span className="font-heading text-xl font-bold">Efforts Academy</span>
+            <AcademyBrand footer />
           </div>
           <p className="text-primary-foreground/60 text-sm leading-relaxed">
             Building Strong Foundations for Bright Futures. Quality coaching for students from 1st to 10th standard.

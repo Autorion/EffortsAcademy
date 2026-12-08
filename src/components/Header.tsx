@@ -1,5 +1,14 @@
+import AcademyBrand from "./brand/AcademyBrand";
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
+
+const serviceAnchors: Record<string, string> = {
+  "1st – 4th Standard Coaching": "coaching-1-4",
+  "5th – 7th Standard Coaching": "coaching-5-7",
+  "8th – 10th Standard Coaching": "coaching-8-10",
+  "Doubt Solving Sessions": "doubt-solving",
+  "Weekly Test Series": "weekly-tests"
+};
 
 const navLinks = [
   { label: "Home", path: "/" },
@@ -69,7 +78,7 @@ const Header = () => {
   useEffect(() => {
     setMobileOpen(false);
     setOpenDropdown(null);
-  }, [location.pathname]);
+  }, [location.key]);
 
   return (
     <header
@@ -80,12 +89,7 @@ const Header = () => {
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 lg:px-8">
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary font-heading text-lg font-bold text-primary-foreground">
-            EA
-          </div>
-          <span className="font-heading text-xl font-bold text-foreground">
-            Efforts <span className="text-primary">Academy</span>
-          </span>
+          <AcademyBrand />
         </Link>
 
         {/* Desktop Nav */}
@@ -111,11 +115,12 @@ const Header = () => {
                 )}
               </Link>
               {link.dropdown && openDropdown === link.label && (
-                <div className="absolute left-0 top-full z-50 mt-1 min-w-[240px] animate-fade-in-up rounded-xl border bg-card p-2 card-shadow">
+                <div className="absolute left-0 top-full z-50 min-w-[240px] rounded-xl border bg-card p-2 card-shadow">
                   {link.dropdown.map((item) => (
                     <Link
                       key={item}
-                      to={link.path}
+                      to={link.path === "/services" && serviceAnchors[item] ? `${link.path}#${serviceAnchors[item]}` : link.path}
+                      onClick={() => { setMobileOpen(false); setOpenDropdown(null); }}
                       className="block rounded-lg px-4 py-2.5 text-sm text-foreground/70 transition-colors duration-200 hover:bg-primary/10 hover:text-primary"
                     >
                       {item}
@@ -170,7 +175,8 @@ const Header = () => {
                   {link.dropdown.map((item) => (
                     <Link
                       key={item}
-                      to={link.path}
+                      to={link.path === "/services" && serviceAnchors[item] ? `${link.path}#${serviceAnchors[item]}` : link.path}
+                      onClick={() => { setMobileOpen(false); setOpenDropdown(null); }}
                       className="block py-2 text-sm text-muted-foreground hover:text-primary"
                     >
                       {item}

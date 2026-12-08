@@ -1,0 +1,28 @@
+.page-paint-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.page-paint-stroke {
+  position: absolute;
+  top: 0;
+  left: -15%;
+  width: 130%;
+  height: 100%;
+  max-width: none;
+  animation: page-paint-sweep 780ms cubic-bezier(0.65, 0, 0.35, 1) both;
+  will-change: transform;
+}
+
+@keyframes page-paint-sweep {
+  0% { transform: translateX(-110%); }
+  42%, 52% { transform: translateX(0); }
+  100% { transform: translateX(110%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-paint-overlay { display: none; }
+}

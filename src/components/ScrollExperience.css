@@ -1,0 +1,11 @@
+/* A decorative, non-interactive reading indicator above the sticky header. */
+.academy-reading-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 3px;
+  z-index: 60;
+  pointer-events: none;
+  background: linear-gradient(90deg, #155bc8 0%, #448af0 75%, #f6d77b 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
