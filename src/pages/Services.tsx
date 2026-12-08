@@ -1,85 +1,81 @@
-import { ModelStrip } from "../components/experience/AcademyScene";
-import { useEffect, useRef, useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { ArrowRight, Award, BookOpen, CheckCircle2, GraduationCap, Sprout, Sparkles, X, ZoomIn } from 'lucide-react';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs';
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from '../components/ui/dialog';
-import { programmes, smartValues, type Achievement } from '../data/servicesContent';
-import ServicesReviews from '../components/services/ServicesReviews';
-import '../components/services/services.css';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useLocation } from 'react-router-dom';
+import { makeSpreads, StoryImage, type Spread } from '../components/services/StorybookPages';
+import type { Achievement } from '../data/servicesContent';
+import '../components/services/storybook.css';
 
-const media = (file: string) => `${import.meta.env.BASE_URL}services-media/${file}`;
-const isProgramme = (id: string) => programmes.some(p => p.id === id);
-const support = [
- {id:'doubt-solving',title:'Doubt Solving Sessions',desc:'Dedicated sessions where students can get their doubts cleared by subject experts in a comfortable environment.',features:['One-on-one sessions','Subject experts','Flexible timings','No extra charge']},
- {id:'weekly-tests',title:'Weekly Test Series',desc:'Regular assessments to track progress, identify weak areas, and build exam confidence through practice.',features:['Chapter-wise tests','Performance analysis','Rank system','Parent reports']},
-];
-
-function Offer() {
- return <div className="ea-offer">
-   <div className="ea-offer-copy"><div className="ea-offer-kicker"><Sparkles size={17}/> Rainbow of Success</div><div className="ea-offer-number">50<span>%</span> <small>OFF</small></div><h2>Fee concession for girls</h2><p>Under the Beti Bachao Beti Padhao initiative, the academy’s pamphlets advertise a 50% concession on annual coaching fees.</p><Link to="/register" className="ea-services-button ea-offer-button">Enquire about admission <ArrowRight size={17}/></Link><small>Confirm current eligibility and terms with the academy.</small></div>
-   <div className="ea-offer-art"><div className="ea-rainbow" aria-hidden="true"/><img src={media('rainbow-medals.webp')} alt="Academy pamphlet photograph of a student holding two medals" width="651" height="1151" /></div>
- </div>;
+type Mode = 'cover' | 'book' | 'plain';
+const motionAllowed = () => !window.matchMedia('(prefers-reduced-motion: reduce)').matches && !window.matchMedia('(max-width:650px)').matches;
+const chapterId = (hash: string) => hash === '#weekly-tests' ? 'doubt-solving' : hash.slice(1);
+function CoverArt() {
+  return <div className="cover-frame"><small>EFFORTS ACADEMY</small><svg viewBox="0 0 120 90" fill="none" aria-hidden="true"><path d="M60 27C43 13 24 12 5 19v50c19-7 38-6 55 8 17-14 36-15 55-8V19c-19-7-38-6-55 8Z" stroke="#eacb82" strokeWidth="2"/><path d="M60 27v50M13 30c15-4 28-1 39 7M13 41c15-4 28-1 39 7M13 52c15-4 28-1 39 7M68 37c11-8 24-11 39-7M68 48c11-8 24-11 39-7M68 59c11-8 24-11 39-7" stroke="#eacb82" strokeWidth="1.5"/><path d="m60 0 4 10 11 1-8 7 2 11-9-6-9 6 2-11-8-7 11-1Z" fill="#eacb82"/></svg><h2>The Book<br/>of Learning</h2><div className="rule"/><small>FOUNDATIONS TO FUTURES</small><span className="edition">THE ACADEMY PROSPECTUS</span></div>;
 }
-
-function AchievementCard({item,order,onSelect}:{item:Achievement;order:number;onSelect:(item:Achievement)=>void}) {
- return <article className={`ea-achievement ${item.score?'ea-result-card':''}`} data-scroll-reveal="up" data-scroll-order={order%3}>
-   <button type="button" className="ea-achievement-photo" onClick={()=>onSelect(item)} aria-label={`Enlarge achievement photograph: ${item.name}`}>
-    <img src={media(item.image)} alt={item.name + ' — ' + item.achievement} loading="lazy" decoding="async" style={item.position ? {objectPosition:item.position}:undefined}/><span className="ea-zoom"><ZoomIn size={17}/></span>
-   </button>
-   <div className="ea-achievement-copy">{item.score && <div className="ea-score">{item.score}</div>}<h3>{item.name}</h3><p>{item.achievement}</p></div>
- </article>;
+function Page({content,side,number,total,final=false}:{content:ReactNode;side:'left'|'right';number:number;total:number;final?:boolean}) {
+  return <article className={`page ${side}${final?' final-page':''}`}>{content}<div className="page-num">{String(number).padStart(2,'0')} / {total}</div></article>;
 }
-
 export default function Services() {
- const location = useLocation(); const navigate = useNavigate();
- const hash = location.hash.slice(1);
- const [lastCourse,setLastCourse] = useState(programmes[0].id);
- const selected = isProgramme(hash) ? hash : lastCourse;
- const [photo,setPhoto] = useState<Achievement|null>(null);
- const photoTrigger = useRef<HTMLElement|null>(null);
- const openPhoto = (item:Achievement) => { photoTrigger.current = document.activeElement instanceof HTMLElement ? document.activeElement : null; setPhoto(item); };
- const [offerOpen,setOfferOpen] = useState(false);
- useEffect(()=>{if(isProgramme(hash)) setLastCourse(hash);},[hash]);
- // Each original navbar destination remains addressable. Scroll after React renders the selected tab.
- useEffect(()=>{if(!hash) return; const frame=requestAnimationFrame(()=>{document.getElementById(hash)?.scrollIntoView({block:'start',behavior:'instant' as ScrollBehavior});}); return ()=>cancelAnimationFrame(frame);},[hash,location.key]);
- // An inline offer is always visible; a dismissible non-modal welcome card appears once per session when entering Services.
- useEffect(()=>{
-   let seen=false; try {seen=sessionStorage.getItem('ea-services-offer-seen')==='1';} catch { /* session storage may be unavailable */ }
-   if(seen) return;
-   const timer=window.setTimeout(()=>{setOfferOpen(true);try {sessionStorage.setItem('ea-services-offer-seen','1');} catch { /* ignore */ }},650);
-   return ()=>window.clearTimeout(timer);
- },[]);
- return <div className="ea-services">
-   <section className="ea-services-hero"><div className="ea-services-container"><div className="ea-services-eyebrow">Inspire · Learn · Grow</div><h1>Every stage.<br/><em>A brighter future.</em></h1><p>Coaching for Standards 1st to 10th — from joyful foundations to confident board exam preparation.</p><Link to="#programmes" className="ea-services-button">Explore programmes <ArrowRight size={18}/></Link></div></section>
-    <ModelStrip models={["books","medal"]} title="Learning at every stage" copy="Build knowledge, practise regularly and celebrate progress."/>
-   <div className="ea-services-container ea-services-body">
-    <Offer />
-    <section id="programmes" className="ea-programmes" aria-label="Coaching programmes">
-      <div className="ea-services-eyebrow">Choose your learning stage</div><h2>Find the right programme</h2>
-      <Tabs value={selected} onValueChange={id=>{if(isProgramme(id)){setLastCourse(id);navigate({pathname:'/services',hash:'#'+id});}}}>
-       <TabsList aria-label="Standard groups" className="ea-programme-tabs">
-         {programmes.map((p,i)=>{const Icon=[Sprout,BookOpen,GraduationCap][i];return <TabsTrigger key={p.id} value={p.id} className="ea-programme-tab"><Icon size={25}/><strong id={p.id} className="ea-tab-anchor">{p.range}</strong><span>{p.short}</span></TabsTrigger>})}
-       </TabsList>
-       {programmes.map(p=><TabsContent key={p.id} value={p.id} className="ea-programme-panel">
-        <div className="ea-programme-intro"><div><span className="ea-services-eyebrow">Standards {p.range}</span><h2>{p.title}</h2><p>{p.description}</p></div><Link to="/register" className="ea-services-button">Register now <ArrowRight size={17}/></Link></div>
-        <h3 className="ea-services-subheading">Subject focus</h3><div className="ea-subjects">{p.subjects.map(s=><div key={s}><BookOpen size={17}/>{s}</div>)}</div>
-        <h3 className="ea-services-subheading">How we teach</h3><div className="ea-teaching">{p.features.map(f=><div key={f}><CheckCircle2 size={20}/><span>{f}</span></div>)}</div>
-        <div className="ea-achievement-heading"><div className="ea-services-eyebrow"><Award size={18}/> Celebrating progress</div><h2>{p.id==='coaching-8-10'?'Staying Ahead of Competition':'Young Achievers'}</h2><p>Student achievements featured in the academy’s pamphlets.</p></div>
-        <div className={`ea-achievements ${p.id==='coaching-8-10'?'ea-achievements-results':''}`}>
-         {p.achievements.map((item,i)=><AchievementCard key={item.id} item={item} order={i} onSelect={openPhoto}/>)}
-        </div>
-        {p.id==='coaching-5-7' && <div className="ea-special"><div className="ea-services-eyebrow">Inspire · Learn · Grow</div><h3>Be a SMART Student</h3><div className="ea-smart">{smartValues.map(([letter,title,desc])=><div key={letter}><strong>{letter}</strong><b>{title}</b><span>{desc}</span></div>)}</div></div>}
-        {p.id==='coaching-8-10' && <div className="ea-special"><div className="ea-services-eyebrow">Future = Education</div><h3>Preparing for greater careers</h3><p>Creating awareness, developing responsibility, building confidence and laying the groundwork for future careers.</p><Link to="/contact" className="ea-services-textlink">Ask about career counselling <ArrowRight size={16}/></Link><div className="ea-merit"><strong>10–75%</strong><div><b>Merit scholarships for boys and girls</b><p>Advertised in the senior programme pamphlet. Confirm current terms with the academy.</p></div></div></div>}
-        {p.id==='coaching-1-4' && <div className="ea-special"><div className="ea-services-eyebrow">Rainbow of Success</div><h3>We inculcate the habit of winning at a very early age.</h3><p>Care, discipline, strong values and individual attention.</p></div>}
-       </TabsContent>)}
-      </Tabs>
-    </section>
-    <section className="ea-support" aria-label="Additional services"><div className="ea-services-eyebrow">Beyond the classroom</div><h2>Support at every step</h2>{support.map((s,i)=><article key={s.id} id={s.id} data-scroll-reveal="up" className="ea-support-card"><div><div className="ea-services-eyebrow">0{i+1}</div><h3>{s.title}</h3><p>{s.desc}</p></div><div className="ea-teaching">{s.features.map(f=><div key={f}><CheckCircle2 size={19}/>{f}</div>)}</div></article>)}</section>
-    <ServicesReviews />
-    <section className="ea-services-cta"><h2>Take the next step.</h2><p>Talk to the academy about the right coaching programme for your child.</p><Link to="/register" className="ea-services-button">Register now <ArrowRight size={18}/></Link></section>
-   </div>
-   {offerOpen && <aside className="ea-welcome-offer" aria-label="Welcome scholarship offer"><button type="button" className="ea-welcome-close" onClick={()=>setOfferOpen(false)} aria-label="Dismiss welcome offer"><X size={21}/></button><div className="ea-services-eyebrow"><Sparkles size={16}/> Rainbow of Success</div><div className="ea-welcome-number">50% <span>OFF</span></div><p><b>Annual coaching fee concession for girls</b></p><p className="ea-services-muted">Confirm terms with the academy.</p><Link to="/register" className="ea-services-button" onClick={()=>setOfferOpen(false)}>Enquire now <ArrowRight size={17}/></Link></aside>}
-   <Dialog open={!!photo} onOpenChange={open=>{if(!open)setPhoto(null);}}><DialogContent className="ea-photo-dialog" data-lenis-prevent onCloseAutoFocus={e=>{if(photoTrigger.current?.isConnected){e.preventDefault();photoTrigger.current.focus();}}}>{photo && <><DialogTitle>{photo.name}</DialogTitle><DialogDescription>{photo.score?`${photo.score} · `:''}{photo.achievement}</DialogDescription><img src={media(photo.image)} alt={`${photo.name} — ${photo.achievement}`} /></>}</DialogContent></Dialog>
- </div>;
+  const location=useLocation();
+  const [mode,setMode]=useState<Mode>(location.hash?'book':'cover');
+  const [current,setCurrent]=useState(0);
+  const [opening,setOpening]=useState(false);
+  const [turn,setTurn]=useState<{from:number;to:number}|null>(null);
+  const [photo,setPhoto]=useState<Achievement|null>(null);
+  const timer=useRef<number|undefined>(undefined);
+  const reader=useRef<HTMLElement>(null), openButton=useRef<HTMLButtonElement>(null), chapterTitle=useRef<HTMLHeadingElement>(null);
+  const dialog=useRef<HTMLDialogElement>(null), photoTrigger=useRef<HTMLElement|null>(null);
+  const busy=useRef(false);
+  const clearTimer=()=>{window.clearTimeout(timer.current);busy.current=false;};
+  useEffect(()=>()=>window.clearTimeout(timer.current),[]);
+  const scrollReader=()=>requestAnimationFrame(()=>reader.current?.scrollIntoView({block:'start',behavior:'instant' as ScrollBehavior}));
+  const openPhoto=(item:Achievement)=>{if(busy.current)return;photoTrigger.current=document.activeElement as HTMLElement;setPhoto(item);};
+  useEffect(()=>{if(photo && dialog.current && !dialog.current.open)dialog.current.showModal();},[photo]);
+  const closePhoto=()=>{setPhoto(null);photoTrigger.current?.focus();};
+  const jump=(id:string)=>{
+    const next=spreads.findIndex(s=>s.id===id);
+    if(next<0)return;
+    if(mode==='plain'){requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView({block:'start'}));return;}
+    go(next);
+  };
+  const spreads=makeSpreads(openPhoto,jump);
+  const staticSpreads=turn?makeSpreads(()=>{},()=>{},false):spreads;
+  const total=spreads.length*2;
+  const active=spreads[Math.min(current,spreads.length-1)];
+  // Retain existing Services dropdown destinations, including a direct link to Weekly Test Series.
+  useEffect(()=>{
+    if(!location.hash){clearTimer();setTurn(null);setOpening(false);setMode('cover');setCurrent(0);return;}
+    const index=spreads.findIndex(s=>s.id===chapterId(location.hash));
+    if(index<0)return;
+    clearTimer();setOpening(false);setTurn(null);setCurrent(index);setMode('book');scrollReader();
+    // Spread IDs come from module-level programme data; only route navigation should trigger this reset.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  },[location.key,location.hash]);
+  function openBook(){
+    if(busy.current)return;
+    const finish=()=>{busy.current=false;setOpening(false);setCurrent(0);setMode('book');scrollReader();requestAnimationFrame(()=>chapterTitle.current?.focus({preventScroll:true}));};
+    if(!motionAllowed()){finish();return;}
+    busy.current=true;setOpening(true);timer.current=window.setTimeout(finish,670);
+  }
+  function closeBook(){clearTimer();setTurn(null);setOpening(false);setMode('cover');setCurrent(0);requestAnimationFrame(()=>{openButton.current?.focus({preventScroll:true});openButton.current?.closest('section')?.scrollIntoView({block:'start'});});}
+  function go(next:number){
+    if(busy.current||next===current||next<0||next>=spreads.length)return;
+    if(!motionAllowed()){setCurrent(next);scrollReader();return;}
+    busy.current=true;setTurn({from:current,to:next});
+    // After the sheet turns, mount only the new live spread (and its review timer).
+    timer.current=window.setTimeout(()=>{setCurrent(next);setTurn(null);busy.current=false;scrollReader();},740);
+  }
+  useEffect(()=>{
+    if(mode!=='book')return;
+    const key=(event:KeyboardEvent)=>{if(photo||event.defaultPrevented||event.altKey||event.ctrlKey||event.metaKey||['INPUT','SELECT','TEXTAREA','BUTTON','A'].includes((event.target as HTMLElement)?.tagName))return;if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();go(current+(event.key==='ArrowRight'?1:-1));}};
+    window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key);
+    // go uses the current spread and a synchronous busy guard.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  },[mode,current,photo,spreads.length]);
+  function page(s:Spread,i:number,side:'left'|'right',key?:string){return <Page key={key??`${s.id}-${side}`} content={s[side]} side={side} number={i*2+(side==='left'?1:2)} total={total} final={side==='right'&&s.final}/>;}
+  const forward=!!turn&&turn.to>turn.from;
+  return <div className="ea-storybook">
+    {mode==='cover'?<section className={`cover-stage${opening?' opening':''}`}><div className="cover-copy"><div className="eyebrow">Inspire · Learn · Grow</div><h1>Every stage.<br/><em>A brighter future.</em></h1><p>Discover the Efforts Academy learning journey, from joyful foundations to confident board examination preparation — one chapter at a time.</p><button type="button" ref={openButton} className="primary" disabled={opening} onClick={openBook}>Open the book <span aria-hidden="true">↗</span></button><button type="button" className="secondary" disabled={opening} onClick={()=>{setMode('plain');scrollReader();}}>Read as webpage</button><p className="note">An interactive prospectus · Standards 1st to 10th</p></div><div className="cover-art"><div className="cover-shadow" aria-hidden="true"/><button type="button" className="closed-book" disabled={opening} aria-label="Open the book" onClick={openBook}><CoverArt/></button></div></section>:<section className={`reader${mode==='plain'?' plain':''}`} ref={reader} aria-label="Interactive academy prospectus"><div className="reader-top"><div><h1 tabIndex={-1} ref={chapterTitle}>The Book of Learning</h1><small aria-live="polite">{mode==='plain'?'Reading view':active.title}</small></div><div className="chapter-select"><label htmlFor="ea-chapter-select">Jump to chapter</label><select id="ea-chapter-select" disabled={!!turn} value={mode==='plain'?'':active.id} onChange={e=>jump(e.target.value)}>{mode==='plain'&&<option value="">Choose a chapter</option>}{spreads.map((s,i)=><option key={s.id} value={s.id}>{String(i+1).padStart(2,'0')} · {s.title}</option>)}</select></div><button type="button" className="secondary" disabled={!!turn} onClick={()=>{setMode(mode==='plain'?'book':'plain');scrollReader();}}>{mode==='plain'?'Read as book':'Read as webpage'}</button><button type="button" className="secondary" disabled={!!turn} onClick={closeBook}>Close book ×</button></div>
+    {mode==='plain'?<div>{spreads.map((s,i)=><section className="book-shell" id={s.id} key={s.id} style={{scrollMarginTop:95}}><div className="spread">{page(s,i,'left')}{page(s,i,'right')}</div></section>)}</div>:<><div className="book-shell"><div className="spread" id={active.id} aria-busy={!!turn}>{turn?<><div className="base-pages" aria-hidden="true" ref={node=>{if(node)node.setAttribute('inert','');}}>{page(staticSpreads[forward?turn.from:turn.to],forward?turn.from:turn.to,'left')}{page(staticSpreads[forward?turn.to:turn.from],forward?turn.to:turn.from,'right')}</div><div className={`flip ${forward?'fwd':'back'}`} aria-hidden="true" ref={node=>{if(node)node.setAttribute('inert','');}}><div className="flip-face">{page(staticSpreads[turn.from],turn.from,forward?'right':'left')}</div><div className="flip-face reverse">{page(staticSpreads[turn.to],turn.to,forward?'left':'right')}</div></div></>:<>{page(active,current,'left')}{page(active,current,'right')}</>}</div></div><div className="footer-controls"><button type="button" className="secondary" disabled={!!turn||current===0} onClick={()=>go(current-1)}>← Previous</button><div className="middle"><span aria-live="polite">Spread {current+1} of {spreads.length}</span><div className="progress" aria-hidden="true"><i style={{width:`${(current+1)/spreads.length*100}%`}}/></div></div><button type="button" className="primary" disabled={!!turn||current===spreads.length-1} onClick={()=>go(current+1)}>Next page →</button></div></>}
+    <p className="reader-note">Use the arrows or chapter menu. Tap photographs to enlarge. Confirm current offers with the academy.</p></section>}
+    <dialog className="lightbox" ref={dialog} onClose={closePhoto} onClick={e=>{if(e.target===dialog.current)dialog.current?.close();}} aria-labelledby="ea-photo-title" data-lenis-prevent>{photo&&<><div className="dialog-top"><b id="ea-photo-title">{photo.name}</b><button type="button" onClick={()=>dialog.current?.close()}>Close ×</button></div><StoryImage photo={photo}/><p>{[photo.score,photo.achievement].filter(Boolean).join(' · ')}</p></>}</dialog>
+  </div>;
 }
