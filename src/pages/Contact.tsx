@@ -1,7 +1,14 @@
+import { useSearchParams } from "react-router-dom";
+import { Phone, Mail, MapPin, Clock, ArrowUpRight, Send, CheckCircle2 } from "lucide-react";
+import AcademyScene from "../components/experience/AcademyScene";
 import { useState } from "react";
 import emailjs from "@emailjs/browser";
 
 const Contact = () => {
+  const [searchParams] = useSearchParams();
+  const requestedScheme = searchParams.get("scheme");
+  const schemeSubject = requestedScheme && ["Scholarship Scheme", "Early Admission Offer", "Referral Program", "Merit Based Discount"].includes(requestedScheme)
+    ? `Enquiry: ${requestedScheme}` : "";
   const [sent, setSent] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -9,7 +16,7 @@ const Contact = () => {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    subject: "",
+    subject: schemeSubject,
     message: "",
   });
 
@@ -52,170 +59,16 @@ const Contact = () => {
     setLoading(false);
   };
 
-  return (
-    <div>
-      <section className="hero-gradient px-4 py-20 text-center text-primary-foreground">
-        <h1 className="font-heading text-4xl font-extrabold md:text-5xl">
-          Contact Us
-        </h1>
-        <p className="mt-3 text-primary-foreground/70">
-          We'd love to hear from you
-        </p>
-      </section>
-
-      <section className="section-padding bg-background">
-        <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-2">
-          {/* Contact Info */}
-          <div>
-            <h2 className="font-heading text-2xl font-bold text-foreground">
-              Get In Touch
-            </h2>
-            <p className="mt-3 text-muted-foreground">
-              Feel free to reach out to us for any queries about admissions,
-              courses, or general information.
-            </p>
-
-            <div className="mt-8 space-y-6">
-              {[
-                {
-                  icon: "fas fa-phone",
-                  title: "Phone",
-                  text: "+91 98236 18142",
-                  href: "tel:+919823618142",
-                },
-                {
-                  icon: "fas fa-envelope",
-                  title: "Email",
-                  text: "milindkothavade71@gmail.com",
-                  href: "mailto:milindkothavade71@gmail.com",
-                },
-                {
-                  icon: "fas fa-map-marker-alt",
-                  title: "Location",
-                  text: "123 Education Lane, Knowledge City, India - 400001",
-                  href: "#",
-                },
-                {
-                  icon: "fas fa-clock",
-                  title: "Working Hours",
-                  text: "Mon - Sat: 8:00 AM - 8:00 PM",
-                  href: "#",
-                },
-              ].map((item) => (
-                <a
-                  key={item.title}
-                  href={item.href}
-                  className="flex gap-4 rounded-xl border bg-card p-4 transition-all duration-200 hover:card-shadow"
-                >
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                    <i className={item.icon}></i>
-                  </div>
-                  <div>
-                    <h3 className="font-heading font-semibold text-foreground">
-                      {item.title}
-                    </h3>
-                    <p className="text-sm text-muted-foreground">{item.text}</p>
-                  </div>
-                </a>
-              ))}
-            </div>
-          </div>
-
-          {/* Contact Form */}
-          <div className="rounded-2xl border bg-card p-8 card-shadow">
-            {sent ? (
-              <div className="flex flex-col items-center justify-center py-12 text-center">
-                <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-green-100 text-green-600">
-                  <i className="fas fa-check text-3xl"></i>
-                </div>
-                <h3 className="font-heading text-xl font-bold text-foreground">
-                  Message Sent!
-                </h3>
-                <p className="mt-2 text-muted-foreground">
-                  We'll get back to you soon.
-                </p>
-                <button
-                  onClick={() => setSent(false)}
-                  className="mt-6 rounded-full bg-primary px-6 py-2 text-sm font-semibold text-primary-foreground"
-                >
-                  Send Another
-                </button>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-5">
-                <h3 className="font-heading text-xl font-bold text-foreground">
-                  Send Us a Message
-                </h3>
-
-                {error && (
-                  <div className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-600">
-                    {error}
-                  </div>
-                )}
-
-                <input
-                  required
-                  type="text"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  className="w-full rounded-xl border bg-background px-4 py-3 outline-none transition-all focus:border-primary focus:ring-2 focus:ring-primary/20"
-                  placeholder="Your Name"
-                />
-
-                <input
-                  required
-                  type="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  className="w-full rounded-xl border bg-background px-4 py-3 outline-none transition-all focus:border-primary focus:ring-2 focus:ring-primary/20"
-                  placeholder="Your Email"
-                />
-
-                <input
-                  type="text"
-                  name="subject"
-                  value={formData.subject}
-                  onChange={handleChange}
-                  className="w-full rounded-xl border bg-background px-4 py-3 outline-none transition-all focus:border-primary focus:ring-2 focus:ring-primary/20"
-                  placeholder="Subject"
-                />
-
-                <textarea
-                  required
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  className="w-full rounded-xl border bg-background px-4 py-3 outline-none transition-all focus:border-primary focus:ring-2 focus:ring-primary/20 min-h-[120px] resize-none"
-                  placeholder="Your Message"
-                ></textarea>
-
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="w-full rounded-xl bg-primary py-3.5 font-heading font-semibold text-primary-foreground transition-all hover:scale-[1.02] hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  {loading ? "Sending..." : "Send Message"}
-                </button>
-              </form>
-            )}
-          </div>
-        </div>
-      </section>
-
-      {/* Google Map */}
-      <section className="bg-muted">
-        <iframe
-          title="Efforts Academy Location"
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3771.8!2d72.87!3d19.07!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTnCsDA0JzEyLjAiTiA3MsKwNTInMTIuMCJF!5e0!3m2!1sen!2sin!4v1"
-          className="h-[400px] w-full border-0"
-          loading="lazy"
-          allowFullScreen
-        ></iframe>
-      </section>
-    </div>
-  );
+  const address='Efforts Academy, 361, Shaniwar Peth, opposite New Metro Station, near Omkareshwar Temple, Pune – 411030, Maharashtra, India';
+  const search=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+  const directions=`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address)}`;
+  // Neighbourhood landmark only, NOT verified academy entrance. Replace with verified coordinates when available.
+  const landmark='18.5198889,73.8489278';
+  const satellite=`https://www.google.com/maps/@?api=1&map_action=map&center=${landmark}&zoom=17&basemap=satellite`;
+  const [mapLoaded,setMapLoaded]=useState(false);
+  return <div className="ea-x-page"><section className="ea-x-hero"><div className="ea-x-wrap"><div><span className="ea-x-kicker">LET'S CONNECT</span><h1>We're here to <span className="ea-x-accent">help you.</span></h1><p>Ask about admissions, learning programmes or anything you need to know before taking the next step.</p><div className="ea-x-actions"><a className="ea-x-btn" href="tel:+919823618142"><Phone size={18}/> Call the academy</a><a className="ea-x-btn secondary" href={directions} target="_blank" rel="noopener noreferrer">Get directions <ArrowUpRight size={18}/></a></div></div><AcademyScene models={['pin','compass']}/></div></section>
+  <section className="ea-x-wrap ea-x-formlayout"><div><span className="ea-x-kicker">REACH OUT</span><h2>Find the right guidance.</h2><div className="ea-x-contactlist">{[{icon:Phone,title:'Phone',text:'+91 98236 18142',href:'tel:+919823618142'},{icon:Mail,title:'Email',text:'milindkothavade71@gmail.com',href:'mailto:milindkothavade71@gmail.com'},{icon:MapPin,title:'Visit us',text:address,href:search}].map(c=><a key={c.title} className="ea-x-contactitem" href={c.href} target={c.title==='Visit us'?'_blank':undefined} rel={c.title==='Visit us'?'noopener noreferrer':undefined}><c.icon size={24}/><div><strong>{c.title}</strong><span>{c.text}</span></div></a>)}<div className="ea-x-contactitem"><Clock size={24}/><div><strong>Working hours</strong><span>Mon–Sat: 8 AM–8 PM (please confirm before visiting)</span></div></div></div></div>
+  <div className="ea-x-panel">{sent?<div role="status" className="ea-x-success"><CheckCircle2 size={54}/><h2>Message sent!</h2><p>We'll get back to you soon.</p><button className="ea-x-btn mt-5" type="button" onClick={()=>setSent(false)}>Send another message</button></div>:<form onSubmit={e=>{if(loading){e.preventDefault();return;}void handleSubmit(e);}}><span className="ea-x-kicker">SEND AN ENQUIRY</span><h2>What can we help with?</h2><p className="mb-5">Fill in your details and tell us what you need.</p>{error&&<p role="alert" className="ea-x-error">{error}</p>}<div className="ea-x-fieldgrid"><div className="ea-x-field"><label htmlFor="ea-con-name">Your name *</label><input required id="ea-con-name" name="name" value={formData.name} onChange={handleChange} autoComplete="name" placeholder="Full name"/></div><div className="ea-x-field"><label htmlFor="ea-con-email">Email address *</label><input required type="email" id="ea-con-email" name="email" value={formData.email} onChange={handleChange} autoComplete="email" placeholder="you@example.com"/></div></div><div className="ea-x-field"><label htmlFor="ea-con-subject">Subject</label><input id="ea-con-subject" name="subject" value={formData.subject} onChange={handleChange} placeholder="E.g. Standard 8 admission"/></div><div className="ea-x-field"><label htmlFor="ea-con-message">Your message *</label><textarea required id="ea-con-message" name="message" value={formData.message} onChange={handleChange} placeholder="Tell us how we can help…"/></div><button className="ea-x-btn w-full" disabled={loading} type="submit">{loading?'Sending…':'Send message'} <Send size={17}/></button><p className="ea-x-privacy">Your message is sent to the academy through its existing email service.</p></form>}</div></section>
+  <section className="ea-x-wrap"><div className="ea-x-map"><div className="ea-x-map-head"><div><span className="ea-x-kicker">VISIT IN PERSON</span><h2>Explore our neighbourhood.</h2><p>Shaniwar Peth, Pune</p></div><div className="ea-x-actions"><a className="ea-x-btn secondary" href={search} target="_blank" rel="noopener noreferrer">Map <ArrowUpRight size={16}/></a><a className="ea-x-btn secondary" href={satellite} target="_blank" rel="noopener noreferrer">Area satellite <ArrowUpRight size={16}/></a><a className="ea-x-btn" href={directions} target="_blank" rel="noopener noreferrer">Directions <ArrowUpRight size={16}/></a></div></div>{mapLoaded?<iframe title="OpenStreetMap neighbourhood around Shaniwar Peth, Pune" src="https://www.openstreetmap.org/export/embed.html?bbox=73.8445%2C18.5165%2C73.8534%2C18.5234&layer=mapnik" loading="lazy"/>:<div className="ea-x-map-placeholder"><div><MapPin size={34}/><h3>Shaniwar Peth</h3><p>Interactive map of the surrounding neighbourhood.</p><button type="button" className="ea-x-btn mt-3" onClick={()=>setMapLoaded(true)}>Load free map</button></div></div>}<p className="ea-x-map-note">Address from the academy’s pamphlets. The embedded map and satellite view cover the neighbourhood, not a verified entrance pin. For Street View, open Map and select an available street-level view in Google Maps. A direct panorama will be added only after the academy’s entrance is verified. Please confirm the location before visiting.</p></div></section></div>;
 };
-
 export default Contact;
