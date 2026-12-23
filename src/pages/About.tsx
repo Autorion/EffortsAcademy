@@ -1,10 +1,52 @@
-import { Link } from 'react-router-dom';
-import { BookOpen, Target, Eye, Heart, ChartNoAxesCombined, Puzzle, Users, ArrowRight } from 'lucide-react';
-import AcademyScene from '../components/experience/AcademyScene';
-import { programmes } from '../data/servicesContent';
-const methods=[{icon:BookOpen,title:'Conceptual learning',copy:'Understand the ideas behind each topic instead of relying on rote memorisation.'},{icon:ChartNoAxesCombined,title:'Progress tracking',copy:'Regular assessments and feedback help families understand the next steps.'},{icon:Puzzle,title:'Interactive methods',copy:'Activities, discussions and practical demonstrations make learning engaging.'},{icon:Heart,title:'Student-centric teaching',copy:'Individual attention supports different learning needs.'}];
-export default function About(){const moments=programmes.flatMap(p=>p.achievements).filter(a=>['primary-project','middle-performance'].includes(a.id));return <div className="ea-x-page">
-<section className="ea-x-hero"><div className="ea-x-wrap"><div><span className="ea-x-kicker">OUR STORY · EFFORTS ACADEMY</span><h1>More than a classroom. <span className="ea-x-accent">A place to grow.</span></h1><p>We nurture young minds from Standards 1–10, helping students build confidence, strong academic foundations and lifelong learning habits.</p><div className="ea-x-actions"><Link className="ea-x-btn" to="/services">Explore our programmes <ArrowRight size={18}/></Link><Link className="ea-x-btn secondary" to="/gallery">See our moments</Link></div></div><AcademyScene models={['globe','bulb']}/></div></section>
-<section className="ea-x-wrap"><div className="ea-x-story"><div data-scroll-reveal="up"><span className="ea-x-kicker">LEARNING WITH PURPOSE</span><h2>Every student has a story worth celebrating.</h2><p>Efforts Academy combines structured learning, personal attention and regular practice. Our experienced faculty aim to make learning engaging, interactive and effective.</p><p className="mt-4">We believe every child has the potential to excel, with the right environment and guidance.</p></div><div className="ea-x-photos">{moments.map(a=><figure key={a.id}><img loading="lazy" src={`${import.meta.env.BASE_URL}services-media/${a.image}`} alt={a.achievement}/><figcaption><strong>{a.name}</strong>{a.achievement}</figcaption></figure>)}</div></div></section>
-<section className="ea-x-wrap"><div className="ea-x-grid three">{[{icon:Target,title:'Our mission',copy:'Provide affordable, high-quality education that empowers students to achieve academic excellence and become confident, well-rounded individuals.'},{icon:Eye,title:'Our vision',copy:'Be a trusted coaching institute that transforms students’ learning journeys and builds capable leaders.'},{icon:Users,title:'Our values',copy:'Care, discipline, personal attention and a commitment to learning.'}].map((m,i)=><article className="ea-x-panel" data-scroll-reveal="up" data-scroll-order={i} key={m.title}><div className="ea-x-icon"><m.icon/></div><h3>{m.title}</h3><p>{m.copy}</p></article>)}</div></section>
-<section className="ea-x-divider"><div className="ea-x-wrap"><span className="ea-x-kicker">HOW WE TEACH</span><h2>Learning that stays with you.</h2><div className="ea-x-method">{methods.map((m,i)=><article className="ea-x-panel" key={m.title} data-scroll-reveal="up" data-scroll-order={i}><div className="ea-x-icon"><m.icon/></div><h3>{m.title}</h3><p>{m.copy}</p></article>)}</div><div className="ea-x-actions"><Link className="ea-x-btn" to="/register">Begin your admission journey <ArrowRight size={18}/></Link></div></div></section></div>}
+import { Link } from "react-router-dom";
+import { ArrowRight, PieChart, PencilLine, MessageCircle } from "lucide-react";
+import AcademyScene from "../components/experience/AcademyScene";
+import { programmes } from "../data/servicesContent";
+
+const steps = [
+  { icon: PieChart, title: "See it", copy: "Shade half a circle together." },
+  { icon: PencilLine, title: "Try it", copy: "Split the circle into quarters." },
+  { icon: MessageCircle, title: "Explain it", copy: "Why do two quarters make a half?" },
+];
+
+export default function About() {
+  const moments = programmes.flatMap(p => p.achievements)
+    .filter(a => ["primary-project", "middle-performance"].includes(a.id));
+  return (
+    <div className="ea-x-page about">
+      <div className="page-lead">
+        <h1>About Efforts Academy</h1>
+        <AcademyScene models={["bulb"]} compact />
+      </div>
+      <section className="ea-x-wrap ea-x-story">
+        <div>
+          <h2>Room for every <em>“why?”</em></h2>
+          <p>In our small batches for Classes 1–10, there’s time to ask questions and work through tricky steps together.</p>
+          <Link to="/gallery">See student work <ArrowRight size={16} /></Link>
+        </div>
+        <div className="ea-x-photos">
+          {moments.map(a => (
+            <figure key={a.id}>
+              <img src={`${import.meta.env.BASE_URL}services-media/${a.image}`} alt={a.achievement} />
+              <figcaption>{a.name}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+      <section className="ea-x-wrap">
+        <div className="lesson">
+          <h2>Inside a maths lesson</h2>
+          <ol>
+            {steps.map(({ icon: Icon, title, copy }) => (
+              <li key={title}>
+                <span aria-hidden="true"><Icon size={19} /></span>
+                <div><h3>{title}</h3><p>{copy}</p></div>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <Link className="ea-x-btn" to="/services">Explore programmes <ArrowRight size={17}/></Link>
+      </section>
+    </div>
+  );
+}

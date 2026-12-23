@@ -4,10 +4,10 @@
 export type Achievement = { id: string; name: string; image: string; achievement: string; score?: string; position?: string };
 export type Programme = { id: string; range: string; short: string; title: string; description: string; subjects: string[]; features: string[]; achievements: Achievement[] };
 export const programmes: Programme[] = [
-  { id: 'coaching-1-4', range: '1st – 4th', short: 'Foundation years', title: 'Nurturing Young Minds',
-    description: 'Children learn at their own pace through joyful learning, practice and revision. Experienced teachers guide each child with care, discipline and strong values.',
+  { id: 'coaching-1-4', range: '1st – 4th', short: 'Foundation years', title: 'Reading, writing and early maths',
+    description: 'Children practise language skills and number work in short steps. Teachers check homework and revisit topics that need more practice.',
     subjects: ['Mathematics & Vedic Maths', 'Science & environmental studies', 'History & geography', 'Languages'],
-    features: ['Daily in-depth teaching as per NEP', 'Joyful learning', 'Tables and Vedic Maths', 'Homework checking with personal attention', 'Revision and doubt-solving sessions', 'Individual performance analysis and regular parent feedback'],
+    features: ['Daily lessons aligned with the NEP', 'Activity-based lessons', 'Tables and Vedic Maths', 'Individual feedback on homework', 'Revision and doubt-solving sessions', 'Progress reports for parents'],
     achievements: [
       {id:'primary-speaking',name:'Anandi Gosavi',image:'primary-speaking.webp',achievement:'Delivering a speech in front of fellow students'},
       {id:'primary-project',name:'Shivansh Veer',image:'primary-project.webp',achievement:'Displaying his project work'},
@@ -15,10 +15,10 @@ export const programmes: Programme[] = [
       {id:'primary-scholarship',name:'Sejal Manza',image:'primary-scholarship.webp',achievement:'Receiving a 50% scholarship certificate'},
       {id:'primary-map',name:'Martand More & Shamika Revale',image:'primary-map.webp',achievement:'Displaying their map skills'},
     ] },
-  { id: 'coaching-5-7', range: '5th – 7th', short: 'Conceptual development', title: 'Insightful Mentoring',
-    description: 'A transition phase in which students develop conceptual understanding, analytical thinking and strong study habits through structured guidance.',
+  { id: 'coaching-5-7', range: '5th – 7th', short: 'Conceptual development', title: 'Reasoning and problem solving',
+    description: 'Students learn to break down a problem, explain their reasoning and check their answers. Regular revision helps them prepare for longer exams.',
     subjects: ['Mathematics & problem solving', 'Science & Technology', 'History & Geography', 'Marathi, Hindi & English grammar and composition'],
-    features: ['Daily in-depth teaching as per NEP', 'Homework checking with personal attention', 'Revision and doubt-solving sessions', 'Weekly tests and preliminary examinations', 'Pre-foundation course for future competitive examinations', 'Individual performance analysis and regular parent feedback'],
+    features: ['Daily lessons aligned with the NEP', 'Individual feedback on homework', 'Revision and doubt-solving sessions', 'Weekly tests and preliminary examinations', 'Pre-foundation course for future competitive examinations', 'Progress reports for parents'],
     achievements: [
       {id:'middle-performance',name:'Kaivalya Shinde, Avisha Kulkarni & Gautami Late',image:'middle-performance.webp',achievement:'Delivering a confident performance'},
       {id:'middle-project',name:'Martand More',image:'middle-project.webp',achievement:'Displaying his project work'},
@@ -26,10 +26,10 @@ export const programmes: Programme[] = [
       {id:'middle-art',name:'Aarohi Jawale',image:'middle-art.webp',achievement:'Displaying her artwork to fellow students'},
       {id:'middle-scholarship',name:'Aarohi Shivale',image:'middle-scholarship.webp',achievement:'Topped the academy’s CET for Beti Bachao Beti Padhao scholarships'},
     ] },
-  { id: 'coaching-8-10', range: '8th – 10th', short: 'Academic excellence', title: 'Building Strong Foundations for Careers',
-    description: 'Master the board curriculum, strengthen subject knowledge, prepare for board exams and build a foundation for future careers.',
+  { id: 'coaching-8-10', range: '8th – 10th', short: 'Academic excellence', title: 'Preparing for the SSC exams',
+    description: 'Students work through the syllabus chapter by chapter. Weekly tests and preliminary exams help them identify gaps and practise pacing their answers.',
     subjects: ['Mathematics & analytical skills', 'Science & Technology', 'History & Geography', 'Marathi, Hindi & English grammar and composition'],
-    features: ['Daily in-depth teaching as per NEP and time management skills', 'Homework checking with personal attention', 'Revision and doubt-solving sessions', 'Weekly tests and preliminary examinations', 'Foundation course for future competitive examinations', 'Individual performance analysis and regular parent feedback'],
+    features: ['Daily NEP-aligned lessons and time management practice', 'Individual feedback on homework', 'Revision and doubt-solving sessions', 'Weekly tests and preliminary examinations', 'Foundation course for future competitive examinations', 'Progress reports for parents'],
     achievements: [
       {id:'senior-result-08',name:'Arjun Dighe',image:'senior-result-08.webp',achievement:'10th SSC Board Exams',score:'95.80%'},
       {id:'senior-result-07',name:'Sahil Phadtare',image:'senior-result-07.webp',achievement:'10th SSC Board Exams',score:'92.40%'},

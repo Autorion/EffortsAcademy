@@ -1,10 +1,9 @@
-// Procedural 3D geometry from the approved World of Learning preview.
 // Canvas 2D projects real polygon coordinates; no network or WebGL required.
 export function mountLearningWorld(c) {
  const ctx=c.getContext('2d');
  if(!ctx) return null;
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
- let paused=reduced.matches, angle=-.55, drag=false,last=0,frame=0,t0=0, visible=true,disposed=false;
+ let paused=reduced.matches, angle=-.55, frame=0,t0=0, visible=true,disposed=false;
  let W=600,H=470,D=1,meshes=[];
  const P={navy:'#153869',blue:'#2465c0',light:'#78a5e2',gold:'#e7b94f',cream:'#fff2d2',paper:'#f9f5e8',white:'#f2f6ff',dark:'#102745'};
 const v=(x,y,z)=>[x,y,z], add=(a,b)=>a.map((x,i)=>x+b[i]),sub=(a,b)=>a.map((x,i)=>x-b[i]),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],norm=a=>{let m=Math.hypot(...a)||1;return a.map(x=>x/m)};function ry(p,a){return [p[0]*Math.cos(a)+p[2]*Math.sin(a),p[1],-p[0]*Math.sin(a)+p[2]*Math.cos(a)]}
@@ -20,22 +19,17 @@ function openBook(){for(const side of [-1,1]){let w=1.52,d=1.92;const pt=(u,z,y)
 openBook();box(-1.02,1.0,.08,.56,.56,.56,P.blue,.45,'float');box(.88,1.37,-.23,.61,.61,.61,P.gold,-.28,'float');sphere(-.15,1.65,.14,.28,P.light,'float');star(1.57,.57,.45,.40,P.gold,'float');star(-1.62,.40,-.35,.27,P.gold,'float');torus(0,.76,0,1.86,.027,P.gold,.34,'orbit');book(.12,-1.12,0,2.12,1.35,.30,P.navy,.08)
 function shade(hex,k){let a=hex.match(/\w\w/g).map(x=>parseInt(x,16));return 'rgb('+a.map(x=>Math.max(0,Math.min(255,Math.round(x*k)))).join(',')+')'}
 function resize(){let b=c.getBoundingClientRect();D=Math.min(devicePixelRatio||1,2);W=Math.max(1,b.width);H=Math.max(1,b.height);c.width=Math.round(W*D);c.height=Math.round(H*D);ctx.setTransform(D,0,0,D,0,0);draw(performance.now())}
-function draw(now){ctx.clearRect(0,0,W,H);let scale=Math.min(W/5.15,H/4.95),cx=W*.50,cy=H*.52;const bob=paused?0:Math.sin(now*.0015)*.08;const a=angle;const cam=p=>rx(ry(p,a),.26);const project=p=>{let q=7/(7-p[2]);return [cx+p[0]*scale*q,cy-p[1]*scale*q]};let shadow=ctx.createRadialGradient(cx,cy+scale*1.65,3,cx,cy+scale*1.65,scale*1.65);shadow.addColorStop(0,'#27477335');shadow.addColorStop(1,'#00000000');ctx.save();ctx.translate(cx,cy+scale*1.65);ctx.scale(1,.26);ctx.translate(-cx,-cy-scale*1.65);ctx.fillStyle=shadow;ctx.fillRect(cx-scale*2,cy-scale*.4,scale*4,scale*4);ctx.restore();const light=norm([-0.55,.88,1]);const faces=meshes.map(m=>{let pp=m.points.map(p=>cam(add(p,[0,bob+(m.group==='float'&&!paused?Math.sin(now*.002+p[0])*.07:0),0])));let n=norm(cross(sub(pp[1],pp[0]),sub(pp[2],pp[0])));let z=pp.reduce((s,p)=>s+p[2],0)/pp.length;let k=.69+.40*Math.max(0,dot(n,light));return {pp,z,k,color:m.color}}).sort((a,b)=>a.z-b.z);for(let f of faces){let p=f.pp.map(project);ctx.beginPath();ctx.moveTo(...p[0]);for(let i=1;i<p.length;i++)ctx.lineTo(...p[i]);ctx.closePath();ctx.fillStyle=shade(f.color,f.k);ctx.fill();ctx.strokeStyle=ctx.fillStyle;ctx.lineWidth=.5;ctx.stroke()}}
+function draw(now){ctx.clearRect(0,0,W,H);let scale=Math.min(W/5.15,H/4.95),cx=W*.50,cy=H*.52;const bob=paused?0:Math.sin(now*.002)*.13;const a=angle;const cam=p=>rx(ry(p,a),.26);const project=p=>{let q=7/(7-p[2]);return [cx+p[0]*scale*q,cy-p[1]*scale*q]};let shadow=ctx.createRadialGradient(cx,cy+scale*1.65,3,cx,cy+scale*1.65,scale*1.65);shadow.addColorStop(0,'#27477335');shadow.addColorStop(1,'#00000000');ctx.save();ctx.translate(cx,cy+scale*1.65);ctx.scale(1,.26);ctx.translate(-cx,-cy-scale*1.65);ctx.fillStyle=shadow;ctx.fillRect(cx-scale*2,cy-scale*.4,scale*4,scale*4);ctx.restore();const light=norm([-0.55,.88,1]);const faces=meshes.map(m=>{let pp=m.points.map(p=>cam(add(p,[0,bob+(m.group==='float'&&!paused?Math.sin(now*.002+p[0])*.07:0),0])));let n=norm(cross(sub(pp[1],pp[0]),sub(pp[2],pp[0])));let z=pp.reduce((s,p)=>s+p[2],0)/pp.length;let k=.69+.40*Math.max(0,dot(n,light));return {pp,z,k,color:m.color}}).sort((a,b)=>a.z-b.z);for(let f of faces){let p=f.pp.map(project);ctx.beginPath();ctx.moveTo(...p[0]);for(let i=1;i<p.length;i++)ctx.lineTo(...p[i]);ctx.closePath();ctx.fillStyle=shade(f.color,f.k);ctx.fill();ctx.strokeStyle=ctx.fillStyle;ctx.lineWidth=.5;ctx.stroke()}}
 
  function stop(){if(frame) cancelAnimationFrame(frame);frame=0;t0=0;}
  function active(){return !disposed&&visible&&!document.hidden&&!paused;}
- function tick(now){frame=0;if(!active())return;if(!drag)angle+=Math.min(now-(t0||now),40)*.00032;t0=now;draw(now);frame=requestAnimationFrame(tick);}
+ function tick(now){frame=0;if(!active())return;angle+=Math.min(now-(t0||now),80)*Math.PI/6000;t0=now;draw(now);frame=requestAnimationFrame(tick);}
  function start(){if(active()&&!frame){t0=0;frame=requestAnimationFrame(tick);}}
  function sync(){stop();if(!disposed&&!document.hidden&&visible){draw(performance.now());start();}}
  const ro=new ResizeObserver(()=>{if(!disposed)resize();});ro.observe(c);
  const io=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync();},{threshold:0});io.observe(c);
- const down=e=>{if(e.pointerType==='touch'||e.button!==0)return;drag=true;last=e.clientX;c.setPointerCapture(e.pointerId);};
- const move=e=>{if(!drag)return;angle+=(e.clientX-last)*.012;last=e.clientX;draw(performance.now());};
- const up=()=>{drag=false;};
  const media=()=>{paused=reduced.matches;sync();};
- c.addEventListener('pointerdown',down);c.addEventListener('pointermove',move);
- for(const ev of ['pointerup','pointercancel','lostpointercapture'])c.addEventListener(ev,up);
  reduced.addEventListener('change',media);document.addEventListener('visibilitychange',sync);
  resize();start();
- return {setPaused(value){paused=value;sync();},rotate(delta){angle+=delta;draw(performance.now());},reset(){angle=-.55;draw(performance.now());},dispose(){disposed=true;stop();ro.disconnect();io.disconnect();reduced.removeEventListener('change',media);document.removeEventListener('visibilitychange',sync);c.removeEventListener('pointerdown',down);c.removeEventListener('pointermove',move);for(const ev of ['pointerup','pointercancel','lostpointercapture'])c.removeEventListener(ev,up);}};
+ return {dispose(){disposed=true;stop();ro.disconnect();io.disconnect();reduced.removeEventListener('change',media);document.removeEventListener('visibilitychange',sync);}};
 }

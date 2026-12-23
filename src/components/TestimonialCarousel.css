@@ -56,3 +56,15 @@
 @media (prefers-reduced-motion: reduce) {
   .academy-review-front { animation: none; }
 }
+
+@media (max-width: 767px) {
+  .academy-review-grid { padding: 0; gap: 10px; }
+  .academy-review-behind, .academy-review-back-edge { display: none; }
+  .academy-review-card { min-height: 0; padding: 12px; border-radius: 12px; font-size: 14px; line-height: 1.4; }
+  .academy-review-card > .mb-4 { margin-bottom: 6px; }
+  .academy-review-card > .mt-auto { padding-top: 8px; }
+  .academy-review-card .border-t { padding-top: 6px; }
+  .academy-review-card .text-sm { font-size: 12px; line-height: 16px; }
+  .academy-review-card .text-xs { padding-block: 1px; }
+  .academy-review-front { animation: none; }
+}

@@ -2,6 +2,14 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: Inter;
+  src: url("/fonts/inter.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 @layer base {
   :root {
     --background: 210 33% 98%;
@@ -57,11 +65,11 @@
 
   body {
     @apply bg-background text-foreground;
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Inter', sans-serif;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Outfit', sans-serif;
+    font-family: 'Inter', sans-serif;
   }
 }
 
@@ -99,4 +107,19 @@
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
+}
+
+/* Mobile navigation remains usable on short screens, including landscape phones. */
+.academy-mobile-nav {
+  max-height: calc(100dvh - 68px);
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+}
+
+@media (max-width: 767px) {
+  .section-padding { padding-block: 2.75rem; }
+}
+
+@media (max-width: 1023px) {
+  .academy-mobile-nav a { overflow-wrap: anywhere; }
 }

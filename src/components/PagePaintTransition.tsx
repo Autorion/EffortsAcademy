@@ -12,7 +12,7 @@ export default function PagePaintTransition() {
     if (previousPath.current === pathname) return;
     previousPath.current = pathname;
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce), (max-width: 767px), (pointer: coarse)").matches) {
       setStroke(null);
       return;
     }

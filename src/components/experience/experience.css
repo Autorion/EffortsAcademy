@@ -3,3 +3,76 @@
 @media(max-width:760px){.ea-x-hero .ea-x-wrap,.ea-x-grid,.ea-x-grid.three,.ea-x-story,.ea-x-formlayout,.ea-x-strip{grid-template-columns:1fr}.ea-x-strip{margin:20px 16px;padding:20px}.ea-x-hero .ea-x-wrap{min-height:0}.ea-x-scene canvas{height:250px}.ea-x-scene-small canvas{height:180px}.ea-x-page .ea-x-fieldgrid{grid-template-columns:1fr;gap:0}.ea-x-photos img{height:160px}.ea-x-method{grid-template-columns:1fr}.ea-x-map iframe{height:300px}.ea-x-page h1{max-width:none}.ea-x-actions .ea-x-btn{flex:1}.ea-x-stepper div{font-size:.75rem}}
 @media(prefers-reduced-motion:reduce){.ea-x-btn{transition:none}.ea-x-btn:hover{transform:none}}
 .ea-x-map-placeholder{min-height:280px;display:grid;place-items:center;text-align:center;background:linear-gradient(120deg,#e8f1ff,#f7f9ff);padding:24px}.ea-x-map-placeholder svg{margin:auto;color:#155bc8}.ea-x-page .ea-x-aside h3{color:#fff}.ea-x-page .ea-x-aside p{color:#e2ebff}
+
+/* Prioritise the actual admission and contact actions over decorative canvases. */
+.ea-register-layout > .ea-x-panel { grid-column: 2; grid-row: 1; }
+.ea-register-layout > .ea-x-aside { grid-column: 1; grid-row: 1; }
+@media (max-width: 760px) {
+  .ea-register-layout > :is(.ea-x-panel,.ea-x-aside) { grid-column: 1; grid-row: auto; }
+  .ea-x-hero .ea-x-wrap { padding: 26px 16px; gap: 10px; }
+  .ea-x-page h1 { font-size: clamp(32px, 8vw, 42px); }
+  .ea-x-wrap { padding-inline: 16px; }
+  .ea-x-scene canvas { height: 165px; }
+  .ea-x-strip { padding: 16px; margin: 16px; }
+  .ea-x-actions .ea-x-btn { min-height: 44px; text-align: center; }
+  .ea-x-map-head { padding: 16px; }
+  .ea-x-field :is(input,select,textarea) { font-size: 16px; }
+}
+
+/* Keep the enquiry fields first in reading order, including on short phones. */
+.ea-contact-page .ea-x-contactlist { margin-top: 16px; }
+.ea-x-formlayout .ea-x-panel h1 {
+  margin: 0 0 16px;
+  max-width: none;
+  font-size: 28px;
+}
+@media (min-width: 761px) {
+  .ea-contact-page .ea-x-formlayout { grid-template-columns: 1.18fr .82fr; }
+  .ea-register-layout form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+  .ea-register-layout form > :not(.ea-x-field), .ea-register-layout .ea-x-field:has(textarea) { grid-column: 1 / -1; }
+  .ea-register-layout .ea-x-field:has(#ea-reg-email) { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  .ea-about-page .ea-x-wrap { padding: 14px; }
+  .ea-about-page .ea-x-grid, .ea-about-page .ea-x-method { gap: 8px; margin-top: 0; }
+  .ea-about-page article.ea-x-panel {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 3px 10px;
+    border-radius: 12px;
+    padding: 11px;
+  }
+  .ea-about-page article .ea-x-icon { grid-row: span 2; width: 28px; height: 28px; margin: 0; border-radius: 8px; }
+  .ea-about-page article svg { width: 17px; height: 17px; }
+  .ea-about-page article h3 { font-size: 16px; margin: 0; }
+  .ea-about-page article p { font-size: 14px; line-height: 1.4; }
+  .ea-x-formlayout { padding: 12px; gap: 18px; }
+  .ea-x-formlayout .ea-x-panel { padding: 14px; border-radius: 14px; }
+  .ea-x-formlayout .ea-x-panel h1 { font-size: 22px; margin-bottom: 10px; }
+  .ea-x-formlayout .ea-x-field { gap: 3px; margin-bottom: 8px; }
+  .ea-x-field label { font-size: 14px; line-height: 17px; }
+  .ea-x-field :is(input,select,textarea) { padding: 6px 10px; height: 42px; border-radius: 8px; line-height: 20px; }
+  .ea-x-field textarea { min-height: 60px; }
+  .ea-x-formlayout .ea-x-panel .ea-x-actions { margin-top: 0; gap: 8px; }
+  .ea-x-formlayout .ea-x-btn { min-height: 44px; padding: 8px 12px; }
+  .ea-x-formlayout .ea-x-privacy { font-size: 12px; margin: 6px 0; line-height: 16px; }
+  .ea-x-review { margin: 8px 0; gap: 4px; font-size: 13px; }
+  .ea-x-review div { padding: 4px; }
+  .ea-register-layout .ea-x-panel { scroll-margin-top: 70px; }
+}
+@media (max-width: 760px) and (max-height: 675px) {
+  .ea-x-formlayout { padding: 6px 10px; }
+  .ea-x-formlayout .ea-x-panel { padding: 10px; }
+  .ea-x-formlayout .ea-x-panel h1 { margin-bottom: 6px; font-size: 20px; }
+  .ea-x-formlayout .ea-x-field { gap: 2px; margin-bottom: 5px; }
+  .ea-x-formlayout .ea-x-field label { font-size: 13px; line-height: 16px; }
+  .ea-x-formlayout .ea-x-field :is(input,select) { height: 38px; }
+  .ea-register-layout textarea { min-height: 42px; }
+  .ea-x-formlayout .ea-x-privacy { margin: 4px 0; }
+}
+@media (max-width: 760px) {
+  .ea-about-page .ea-x-hero .ea-x-wrap { position: relative; }
+  .ea-about-page .ea-x-hero h1 { padding-right: 68px; font-size: 28px; }
+  .ea-about-page .ea-x-scene { position: absolute; right: 10px; top: 39px; width: 74px; }
+  .ea-about-page .ea-x-scene canvas { height: 74px; }
+}

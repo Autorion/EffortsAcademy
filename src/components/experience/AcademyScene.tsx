@@ -6,4 +6,4 @@ export default function AcademyScene({ models, compact=false }: { models: string
  useEffect(()=>{if(ref.current) return mountScene(ref.current,key.split(','));},[key]);
  return <div className={`ea-x-scene ${compact?'ea-x-scene-small':''}`} aria-hidden="true"><canvas ref={ref}/></div>;
 }
-export function ModelStrip({models,title,copy}:{models:string[];title:string;copy:string}){return <section className="ea-x-strip"><div><span className="ea-x-kicker">THE EFFORTS EXPERIENCE</span><h2>{title}</h2><p>{copy}</p></div><AcademyScene models={models} compact/></section>}
+export function ModelStrip({models,title,copy}:{models:string[];title:string;copy:string}){return <section className="ea-x-strip"><div><h2>{title}</h2><p>{copy}</p></div><AcademyScene models={models} compact/></section>}

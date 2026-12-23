@@ -1,5 +1,6 @@
+import { Menu, X, ChevronDown, MessageCircle, Facebook, Youtube, Linkedin } from "lucide-react";
 import AcademyBrand from "./brand/AcademyBrand";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 
 const serviceAnchors: Record<string, string> = {
@@ -40,10 +41,10 @@ const navLinks = [
 ];
 
 const socialLinks = [
-  { icon: "fab fa-whatsapp", href: "https://wa.me/919823618142", label: "WhatsApp" },
-  { icon: "fab fa-facebook-f", href: "https://www.facebook.com/share/19QKU9sfkQ/", label: "Facebook" },
-  { icon: "fab fa-youtube", href: "https://youtube.com", label: "YouTube" },
-  { icon: "fab fa-linkedin-in", href: "https://www.linkedin.com/in/dr-milind-r-kothavade-85071b161?utm_source=share_via&utm_content=profile&utm_medium=member_android", label: "LinkedIn" },
+  { icon: MessageCircle, href: "https://wa.me/919823618142", label: "WhatsApp" },
+  { icon: Facebook, href: "https://www.facebook.com/share/19QKU9sfkQ/", label: "Facebook" },
+  { icon: Youtube, href: "https://youtube.com", label: "YouTube" },
+  { icon: Linkedin, href: "https://www.linkedin.com/in/dr-milind-r-kothavade-85071b161?utm_source=share_via&utm_content=profile&utm_medium=member_android", label: "LinkedIn" },
 ];
 
 export const SocialIcons = ({ className = "" }: { className?: string }) => (
@@ -57,7 +58,7 @@ export const SocialIcons = ({ className = "" }: { className?: string }) => (
         aria-label={s.label}
         className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-primary transition-all duration-300 hover:bg-primary hover:text-primary-foreground hover:scale-110"
       >
-        <i className={s.icon}></i>
+        <s.icon size={17} aria-hidden="true" />
       </a>
     ))}
   </div>
@@ -68,6 +69,19 @@ const Header = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const location = useLocation();
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMobileOpen(false);
+        setOpenDropdown(null);
+        toggleRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onEscape);
+    return () => window.removeEventListener("keydown", onEscape);
+  }, [mobileOpen]);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -136,18 +150,22 @@ const Header = () => {
         <div className="flex items-center gap-3">
           <SocialIcons className="hidden xl:flex" />
           <button
-            className="flex h-10 w-10 items-center justify-center rounded-lg text-foreground transition-colors hover:bg-muted lg:hidden"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-foreground transition-colors hover:bg-muted lg:hidden"
+            ref={toggleRef}
+            type="button"
+            aria-expanded={mobileOpen}
+            aria-controls="academy-mobile-nav"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle menu"
           >
-            <i className={`fas ${mobileOpen ? "fa-times" : "fa-bars"} text-xl`}></i>
+            {mobileOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
           </button>
         </div>
       </div>
 
       {/* Mobile Nav */}
       {mobileOpen && (
-        <div className="border-t bg-card px-4 pb-4 lg:hidden">
+        <nav id="academy-mobile-nav" aria-label="Mobile navigation" className="academy-mobile-nav border-t bg-card px-4 pb-4 lg:hidden">
           {navLinks.map((link) => (
             <div key={link.label}>
               <div className="flex items-center justify-between">
@@ -164,9 +182,12 @@ const Header = () => {
                 {link.dropdown && (
                   <button
                     onClick={() => setOpenDropdown(openDropdown === link.label ? null : link.label)}
-                    className="px-3 py-2 text-muted-foreground"
+                    className="flex h-11 w-11 shrink-0 items-center justify-center text-muted-foreground"
+                    type="button"
+                    aria-label={`Toggle ${link.label} submenu`}
+                    aria-expanded={openDropdown === link.label}
                   >
-                    <i className={`fas fa-chevron-down text-xs transition-transform duration-200 ${openDropdown === link.label ? "rotate-180" : ""}`}></i>
+                    <ChevronDown size={18} aria-hidden="true" className={`transition-transform duration-200 ${openDropdown === link.label ? "rotate-180" : ""}`} />
                   </button>
                 )}
               </div>
@@ -189,7 +210,7 @@ const Header = () => {
           <div className="mt-4 border-t pt-4">
             <SocialIcons />
           </div>
-        </div>
+        </nav>
       )}
     </header>
   );

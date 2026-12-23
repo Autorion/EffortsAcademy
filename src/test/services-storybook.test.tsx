@@ -16,11 +16,11 @@ describe('Services storybook',()=>{
     fireEvent.click(screen.getByText('Open the book',{exact:false,selector:'.primary'}));
     expect(screen.getByText('Choose your chapter')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button',{name:'Next page →'}));
-    expect(screen.getByText('Opportunity begins here.')).toBeInTheDocument();
+    expect(screen.getByText('Fee concessions for girls')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button',{name:'← Previous'}));
     expect(screen.getByText('Choose your chapter')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button',{name:'Close book ×'}));
-    expect(screen.getByRole('heading',{name:/Every stage[.].*A brighter future[.]/})).toBeInTheDocument();
+    expect(screen.getByRole('heading',{name:/Coaching for.*Classes 1–10/})).toBeInTheDocument();
   });
   it('opens the selected programme from the existing navbar hash',()=>{
     mount('/services#coaching-5-7');
