@@ -117,3 +117,38 @@
   .academy-summary { grid-column: 1; align-self: start; }
   .academy-book { grid-column: 2; grid-row: 1 / 3; height: clamp(260px, 34vw, 400px); }
 }
+
+/* A quiet, editorial trust mark, integrated into the existing benefits row. */
+.academy-home .academy-reasons {
+  display: grid;
+  grid-template-columns: minmax(0, 245px) minmax(0, 1fr);
+  gap: clamp(18px, 4vw, 48px);
+  align-items: center;
+}
+.academy-experience {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--ink);
+}
+.academy-experience strong {
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1;
+  letter-spacing: -.065em;
+  font-weight: 750;
+  flex-shrink: 0;
+  color: #1455ae;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.academy-experience strong span { color: #a47b25; font-size: .7em; }
+.academy-experience > span {
+  font-size: 14px; font-weight: 650; line-height: 1.3;
+  max-width: 13ch;
+}
+.academy-home .academy-reasons ul { border-left: 1px solid var(--line); padding-left: clamp(16px, 3vw, 32px); }
+@media (max-width: 767px) {
+  .academy-home .academy-reasons { grid-template-columns: 1fr; gap: 12px; }
+  .academy-experience { gap: 12px; }
+  .academy-experience > span { max-width: none; font-size: 13px; }
+  .academy-home .academy-reasons ul { border-left: 0; padding: 0; }
+}

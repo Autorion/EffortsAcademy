@@ -161,3 +161,9 @@ main .page-lead h1 {
     inset: 18px -8px auto 44px; border: 0; border-top: 1px dashed #8aadd5;
   }
 }
+
+/* Allow the mobile fee page and its main element to end at the final offer. */
+@media (max-width: 767px) {
+  main:has(> .fees-page), main > .fees-page { min-height: 0; }
+  main > .fees-page { padding-bottom: 20px; }
+}

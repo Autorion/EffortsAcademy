@@ -15,7 +15,11 @@ export default function Home() {
   return (
     <div className="academy-home">
       <LearningHero />
-      <section className="academy-reasons" aria-label="Why Efforts Academy" >
+      <section className="academy-reasons" aria-label="Why Efforts Academy">
+        <div className="academy-experience">
+          <strong>26<span>+</span></strong>
+          <span>Years of Teaching Experience</span>
+        </div>
         <ul>
           {reasons.map(reason => (
             <li key={reason}><Check size={17} aria-hidden="true" />{reason}</li>
